@@ -1,0 +1,71 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### Departments
+# @name Departments_GET
+GET {{server}}/odata/v4/service/Departments
+Authorization: Basic {{username}}:{{password}}
+
+
+### Departments Drafts GET
+# @name Departments_Drafts_GET
+GET {{server}}/odata/v4/service/Departments?$filter=(IsActiveEntity eq false)
+Authorization: Basic {{username}}:{{password}}
+
+
+### Departments Draft POST
+# @name Departments_Draft_POST
+POST {{server}}/odata/v4/service/Departments
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "name": "name-3489424",
+  "budget": 9381256457004.85,
+  "location": "location-3489424",
+  "createdAt": "2004-10-15T00:00:00.000Z",
+  "createdBy": "createdBy.22sgg@example.org",
+  "modifiedAt": "2011-01-08T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.22sgg@example.com"
+}
+
+
+### Result from POST request above
+@draftID={{Departments_Draft_POST.response.body.$.ID}}
+
+
+### Departments Draft PATCH
+# @name Departments_Draft_Patch
+PATCH {{server}}/odata/v4/service/Departments(ID={{draftID}},IsActiveEntity=false)
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "name": "name-3489424",
+  "budget": 9381256457004.85,
+  "location": "location-3489424",
+  "createdAt": "2004-10-15T00:00:00.000Z",
+  "createdBy": "createdBy.22sgg@example.org",
+  "modifiedAt": "2011-01-08T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.22sgg@example.com"
+}
+
+
+### Departments Draft Prepare
+# @name Departments_Draft_Prepare
+POST {{server}}/odata/v4/service/Departments(ID={{draftID}},IsActiveEntity=false)/service.draftPrepare
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{}
+
+
+### Departments Draft Activate
+# @name Departments_Draft_Activate
+POST {{server}}/odata/v4/service/Departments(ID={{draftID}},IsActiveEntity=false)/service.draftActivate
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{}
